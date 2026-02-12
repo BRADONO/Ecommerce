@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+
+    if (!toggleBtn || !icon) {
+        console.error("Bouton dark mode introuvable");
+        return;
+    }
+
+    // Charger thème sauvegardé
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        icon.textContent = "☀️";
+    }
+
+    toggleBtn.addEventListener("click", function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            icon.textContent = "☀️";
+            localStorage.setItem("theme", "dark");
+        } else {
+            icon.textContent = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+
+    });
+
+});
+</script>
+
+<body>
+
+<button id="theme-toggle">
+    <span id="theme-icon">🌙</span>
+</button>
+
+<div class="site">
+    <!-- TOUT ton site doit être à l'intérieur de cette div -->
+    
+  
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">🛒 ShopEasy</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="produits.html">Produits</a>
+    <a href="panier.html">🛒 Panier</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="faq.html">FAQ</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="politique-confidentialite.html">Confidentialité</a>
+    <button class="login-btn" onclick="openLogin()">Se connecter</button>
+  </nav>
+</header>
+
+<!-- Modal de connexion -->
+<section class="login-section" id="loginSection">
+    <div class="login-modal">
+        <button class="close-login" onclick="closeLogin()">&times;</button>
+        <h2>Se Connecter</h2>
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="votre@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="login-btn-submit">Se connecter</button>
+            <div class="signup-link">
+                Pas encore de compte ? <a href="#" onclick="alert('Redirection vers inscription')">S'inscrire</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- HERO PRINCIPAL -->
+<section class="hero">
+  <h1>Votre boutique en ligne de produits de qualité</h1>
+  <p>Livraison rapide • Paiement sécurisé • Satisfaction garantie</p>
+  <a href="produits.html">Produits</a>
+
+</section>
+
+<!-- MINI SECTION PRODUITS (optionnel sur accueil) -->
+<section class="products" id="produits">
+  <h2>Nos produits populaires</h2>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop" alt="Montre Élégante">
+      <h3>Montre Élégante</h3>
+      <p class="price">10 000 FCFA</p>
+      <button onclick="addToCart('Montre Élégante', 10000)">Ajouter au panier</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop" alt="Écouteurs Wireless">
+      <h3>Écouteurs Wireless</h3>
+      <p class="price">15 000 FCFA</p>
+      <button onclick="addToCart('Écouteurs Wireless', 15000)">Ajouter au panier</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop" alt="Sac à Main Cuir">
+      <h3>Sac à Main Cuir</h3>
+      <p class="price">20 000 FCFA</p>
+      <button onclick="addToCart('Sac à Main Cuir', 20000)">Ajouter au panier</button>
+    </div>
+
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+    <a href="produits.html" class="btn">Voir tous les produits</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="conditions.html">Conditions d'utilisation</a></li>
+        <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="a-propos.html">À propos de nous</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>📧 <a href="mailto:support@shopeasy.com">support@shopeasy.com</a></p>
+      <p>📞 <a href="tel:+2290164506260">+229 01 64 50 62 60</a></p>
+      <p>📍 Cotonou, Bénin</p>
+      <p>Ouvert 24h/24 - 7j/7</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Suivez-nous</h4>
+      <div class="social-links">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="Twitter">𝕏</a>
+        <a href="#" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-section">
+      <h4>Newsletter</h4>
+      <p>Abonnez-vous pour les offres exclusives</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="votre@email.com" required>
+        <button type="submit">S'abonner</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="payments">
+      <p><strong>Paiements acceptés:</strong> 💳 Visa • Mastercard • PayPal • Orange Money</p>
+    </div>
+    <div class="security">
+      <p>🔒 <strong>Paiement 100% sécurisé SSL</strong> | ✓ Livraison garantie | ⭐ Satisfait ou remboursé</p>
+    </div>
+  </div>
+
+  <div class="footer-copyright">
+    <p>&copy; 2026 ShopEasy — Tous droits réservés | Boutique Premium de Luxe</p>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+function openLogin() {
+    document.getElementById('loginSection').classList.add('active');
+}
+
+function closeLogin() {
+    document.getElementById('loginSection').classList.remove('active');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('loginSection').addEventListener('click', function(e) {
+        if (e.target === this) closeLogin();
+    });
+});
+
+function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    if (email && password) {
+        alert(`Connexion en cours...\nEmail: ${email}`);
+        closeLogin();
+        document.querySelector('.login-form').reset();
+    }
+}
+
+function addToCart(name, price) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let existingProduct = cart.find(item => item.name === name);
+  if (existingProduct) existingProduct.quantity += 1;
+  else cart.push({name: name, price: price, quantity: 1});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " ajouté au panier 🛒");
+}
+</script>
+</html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos de ShopEasy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .content-page {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .content-page h1, .content-page h2 {
+            color: #333;
+        }
+        .content-page p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+    </style>
+    <button onclick="addToCart('Montre Élégante', 10000)">Ajouter au panier</button>
+    <a href="produits.html">Voir tous les produits</a>
+
+<button id="theme-toggle">
+    <span id="theme-icon">🌙</span>
+</button>
+</div>
+
+</head>
+</body>

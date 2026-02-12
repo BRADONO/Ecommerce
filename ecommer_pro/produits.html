@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produits - ShopEasy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">🛒 ShopEasy</div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Produits</a>
+      <a href="panier.html">🛒 Panier</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="faq.html">FAQ</a>
+      <a href="conditions.html">Conditions</a>
+      <a href="politique-confidentialite.html">Confidentialité</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Nos produits</h1>
+    <div id="produits-container" class="produits-list">
+        <div style="text-align: center; padding: 40px; color: #f0e68c; grid-column: 1 / -1;">
+            <p>Chargement des produits...</p>
+        </div>
+    </div>
+  </main>
+  
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="conditions.html">Conditions d'utilisation</a></li>
+          <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="a-propos.html">À propos de nous</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>📧 <a href="mailto:support@shopeasy.com">support@shopeasy.com</a></p>
+        <p>📞 <a href="tel:+2290164506260">+229 01 64 50 62 60</a></p>
+        <p>📍 Cotonou, Bénin</p>
+        <p>Ouvert 24h/24 - 7j/7</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Suivez-nous</h4>
+        <div class="social-links">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Newsletter</h4>
+        <p>Abonnez-vous pour les offres exclusives</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="votre@email.com" required>
+          <button type="submit">S'abonner</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="payments">
+        <p><strong>Paiements acceptés:</strong> 💳 Visa • Mastercard • PayPal • Orange Money</p>
+      </div>
+      <div class="security">
+        <p>🔒 <strong>Paiement 100% sécurisé SSL</strong> | ✓ Livraison garantie | ⭐ Satisfait ou remboursé</p>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p>&copy; 2026 ShopEasy — Tous droits réservés | Boutique Premium de Luxe</p>
+    </div>
+  </footer>
+
+  <script>
+    // Données des produits (statiques)
+    const products = [
+      { id: 1, name: 'Montre Élégante', price: 19.99, description: 'Montre de luxe avec bracelet en cuir.', image: 'https://images.unsplash.com/photo-1762708052123-7332966eaecb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8TW9udHJlJTIwciVDMyVBOXNpc3RhbnRlJTIwJUMzJUEwJTIwbCdlYXUufGVufDB8fDB8fHww' },
+      { id: 2, name: 'Écouteurs Wireless', price: 29.99, description: 'Écouteurs sans fil avec cancellation de bruit.', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0' },
+      { id: 3, name: 'Sac à Main Cuir', price: 39.99, description: 'Sac élégant en cuir véritable.', image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0' },
+      { id: 4, name: 'Lunettes de Soleil', price: 24.99, description: 'Protection UV 100% garantie.', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0' },
+      { id: 5, name: 'Chaussures de Sport', price: 14.99, description: 'Confortables et stylées pour le sport.', image: 'https://images.unsplash.com/photo-1762690285055-fa80848e825b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Q2hhdXNzdXJlcyUyMGRlJTIwU3BvcnQlMjBDaGF1c3N1cmVzJTIwZGUlMjBTcG9ydHxlbnwwfHwwfHx8MA%3D%3D' },
+      { id: 6, name: 'Portefeuille Design', price: 44.99, description: 'Portefeuille compact et pratique.', image: 'https://plus.unsplash.com/premium_photo-1680796470407-ce6dc8d25f30?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fFBvcnRlZmV1aWxsZSUyMGNvbXBhY3QlMjBldCUyMHByYXRpcXVlfGVufDB8fDB8fHww' },
+      { id: 7, name: 'Ceinture en Cuir', price: 34.99, description: 'Ceinture robuste et élégante.', image: 'https://images.unsplash.com/photo-1664285612706-b32633c95820?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Q2VpbnR1cmUlMjByb2J1c3RlJTIwZXQlMjAlQzMlQTlsJUMzJUE5Z2FudGUufGVufDB8fDB8fHww' },
+      { id: 8, name: 'Sneakers Premium', price: 49.99, description: 'Chaussures de qualité premium.', image: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0' },
+      { id: 9, name: 'Montre Sportive', price: 22.99, description: 'Montre résistante à l\'eau.', image: 'https://images.unsplash.com/photo-1762708052123-7332966eaecb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8TW9udHJlJTIwciVDMyVBOXNpc3RhbnRlJTIwJUMzJUEwJTIwbCdlYXUufGVufDB8fDB8fHww' },
+      { id: 10, name: 'Sac à Dos', price: 27.99, description: 'Sac pratique pour tous les jours.', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8U2FjJTIwJUMzJUEwJTIwRG9zfGVufDB8fDB8fHww' },
+      { id: 11, name: 'Chapeau Élégant', price: 35.99, description: 'Chapeau pour toutes les saisons.', image: 'https://images.unsplash.com/photo-1646022591736-451ed27e018a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Q2hhcGVhdSUyMHBvdXIlMjB0b3V0ZXMlMjBsZXMlMjBzYWlzb25zLnxlbnwwfHwwfHx8MA%3D%3D' },
+      { id: 12, name: 'Bracelet Tendance', price: 18.99, description: 'Bracelet à la mode actuelle.', image: 'https://media.istockphoto.com/id/2232496651/fr/photo/bracelets-en-perles-color%C3%A9s-faits-%C3%A0-la-main-expos%C3%A9s.webp?a=1&b=1&s=612x612&w=0&k=20&c=2VUpSci4hcr3PqXguWyORY8EHiUeSfPhAxwovdCTLKo=' },
+      { id: 13, name: 'Collier Bijou', price: 59.99, description: 'Collier en or massif.', image: 'https://media.istockphoto.com/id/157400291/fr/photo/old-bijoux-en-or.webp?a=1&b=1&s=612x612&w=0&k=20&c=EghPbAH9wrbjDuGfB_GNo3egpXJrTQN5dhJ0uRFPYcI=' },
+      { id: 14, name: 'Bague Élégante', price: 32.99, description: 'Bague en diamant.', image: 'https://media.istockphoto.com/id/157305526/fr/photo/bague-en-diamant.webp?a=1&b=1&s=612x612&w=0&k=20&c=iQiRQNIQ-y6n402666I19P3SBQRhH7X2vmOT9rpJHiY=' },
+      { id: 15, name: 'Écharpe Luxe', price: 42.99, description: 'Écharpe en soie premium.', image: 'https://images.unsplash.com/photo-1638256049278-0899dbe29aec?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8JUMzJTg5Y2hhcnBlJTIwZW4lMjBzb2llJTIwcHJlbWl1bXxlbnwwfHwwfHx8MA%3D%3D' }
+    ];
+
+    // Afficher les produits
+    function displayProducts() {
+      const container = document.getElementById('produits-container');
+      let html = '';
+
+      products.forEach(product => {
+        html += `
+          <div class="produit">
+            <img src="${product.image}" alt="${product.name}">
+            <h2>${product.name}</h2>
+            <p>${product.description}</p>
+            <p><strong>Prix :</strong> ${product.price.toFixed(2)} €</p>
+            <button onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}')">Ajouter au panier</button>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Ajouter au panier
+    function addToCart(id, name, price, image) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      const existingItem = cart.find(item => item.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id: id,
+          name: name,
+          price: price * 1000, // Convertir en FCFA
+          quantity: 1,
+          image: image
+        });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(name + ' a été ajouté au panier !');
+    }
+
+    // Afficher les produits au chargement
+    document.addEventListener('DOMContentLoaded', displayProducts);
+  </script>
+</body>
+</html>

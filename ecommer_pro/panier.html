@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - ShopEasy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .cart-header {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .cart-table th {
+            background: linear-gradient(135deg, #d4af37, #f0e68c);
+            color: #1a1a2e;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .cart-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: #ddd;
+        }
+        .cart-table tr:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .product-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+            background: #0a1e2e;
+            border: 1px solid #d4af37;
+            color: #ddd;
+            border-radius: 5px;
+        }
+        .remove-btn {
+            background: #c73737;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .remove-btn:hover {
+            background: #a02828;
+        }
+        .cart-summary {
+            max-width: 400px;
+            margin-left: auto;
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            color: #ddd;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            color: #d4af37;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #d4af37;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #d4af37, #f0e68c);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #f0e68c;
+        }
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #d4af37;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .continue-shopping:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🛒 ShopEasy</div>
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="panier.html">🛒 Panier</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="faq.html">FAQ</a>
+        <a href="conditions.html">Conditions</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
+        <button class="login-btn" onclick="openLogin()">Se connecter</button>
+    </nav>
+</header>
+
+<div class="cart-container">
+    <div class="cart-header">🛍️ Votre Panier</div>
+    
+    <div id="cartContent">
+        <!-- Le panier sera rempli par JavaScript -->
+    </div>
+</div>
+
+<script>
+    // Récupérer le panier depuis localStorage
+    function getCart() {
+      const cartData = localStorage.getItem('cart');
+      return cartData ? JSON.parse(cartData) : [];
+    }
+
+    // Sauvegarder le panier dans localStorage
+    function saveCart(cartData) {
+      localStorage.setItem('cart', JSON.stringify(cartData));
+    }
+
+    let cart = getCart();
+
+    function renderCart() {
+        const cartContent = document.getElementById('cartContent');
+        
+        if (cart.length === 0) {
+            cartContent.innerHTML = `
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h2>Votre panier est vide</h2>
+                    <p>Découvrez nos produits et commencez vos achats !</p>
+                    <a href="index.html" class="continue-shopping">Continuer les achats</a>
+                </div>
+            `;
+            return;
+        }
+
+        let html = `
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix Unitaire</th>
+                        <th>Quantité</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        let total = 0;
+        cart.forEach(item => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+            html += `
+                <tr>
+                    <td><img src="${item.image}" alt="${item.name}" class="product-img"> ${item.name}</td>
+                    <td>${item.price.toLocaleString('fr-FR')} FCFA</td>
+                    <td><input type="number" min="1" value="${item.quantity}" class="quantity-input" onchange="updateQuantity(${item.id}, this.value)"></td>
+                    <td>${subtotal.toLocaleString('fr-FR')} FCFA</td>
+                    <td><button class="remove-btn" onclick="removeItem(${item.id})">Supprimer</button></td>
+                </tr>
+            `;
+        });
+
+        html += `
+                </tbody>
+            </table>
+            <div class="cart-summary">
+                <div class="summary-line">
+                    <span>Sous-total:</span>
+                    <span>${total.toLocaleString('fr-FR')} FCFA</span>
+                </div>
+                <div class="summary-line">
+                    <span>Frais de livraison:</span>
+                    <span id="shipping">5,000 FCFA</span>
+                </div>
+                <div class="summary-line">
+                    <span>TVA (18%):</span>
+                    <span id="tax">${(total * 0.18).toLocaleString('fr-FR')} FCFA</span>
+                </div>
+                <div class="summary-total">
+                    <span>TOTAL:</span>
+                    <span id="totalPrice">${(total + 5000 + (total * 0.18)).toLocaleString('fr-FR')} FCFA</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Procéder au Paiement</button>
+                <a href="index.html#produits" class="continue-shopping" style="display: inline-block; width: calc(100% - 30px); text-align: center; margin-top: 10px;">Continuer les achats</a>
+            </div>
+        `;
+
+        cartContent.innerHTML = html;
+    }
+
+    function updateQuantity(id, quantity) {
+        const item = cart.find(p => p.id === id);
+        if (item) {
+            item.quantity = parseInt(quantity) || 1;
+            saveCart(cart);
+            renderCart();
+        }
+    }
+
+    function removeItem(id) {
+        cart = cart.filter(item => item.id !== id);
+        saveCart(cart);
+        renderCart();
+    }
+
+    function checkout() {
+        alert('Redirection vers le système de paiement sécurisé...\n\nVous serez redirigé vers Orange Money ou PayPal');
+        // Ici on pourrait rediriger vers une page de paiement
+    }
+
+    // Afficher le panier au chargement
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+    });
+</script>
+
+</body>
+</html>
